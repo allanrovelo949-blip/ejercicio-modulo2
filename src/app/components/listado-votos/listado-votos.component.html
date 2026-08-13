@@ -1,0 +1,26 @@
+<div class="row">
+  <div class="col-md-5 mb-4">
+    <app-formulario (onSubmitForm)="onNuevoElemento($event)"></app-formulario>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card p-4 shadow-sm">
+      <h4 class="mb-3 text-secondary">Listado Redux Controlado</h4>
+      
+      <ul class="list-group">
+        <li *ngFor="let item of state.elementos" class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-1 text-dark">{{ item.nombre }}</h5>
+            <p class="mb-0 text-muted small">{{ item.descripcion }}</p>
+            <span class="badge bg-info mt-2">Votos: {{ item.votos }}</span>
+          </div>
+          <div>
+            <button (click)="votoPositivo(item.id)" class="btn btn-sm btn-outline-primary me-1">+1 Voto</button>
+            <button (click)="votoNegativo(item.id)" class="btn btn-sm btn-outline-warning me-1">-1 Voto</button>
+            <button (click)="eliminar(item.id)" class="btn btn-sm btn-danger">Borrar</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

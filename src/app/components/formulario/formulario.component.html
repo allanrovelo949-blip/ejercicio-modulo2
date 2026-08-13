@@ -1,0 +1,24 @@
+<div class="card p-4 shadow-sm">
+  <h4 class="mb-3 text-primary">Ingreso de Datos</h4>
+  <form [formGroup]="formGroup" (ngSubmit)="enviar()">
+    
+    <div class="mb-3">
+      <label class="form-label">Nombre del Elemento:</label>
+      <input type="text" formControlName="nombre" class="form-control">
+      <div *ngIf="formGroup.get('nombre')?.touched && formGroup.get('nombre')?.invalid" class="text-danger small mt-1">
+        <span *ngIf="formGroup.get('nombre')?.hasError('required')">El nombre es obligatorio.</span>
+        <span *ngIf="formGroup.get('nombre')?.hasError('longitudInvalida')">Debe tener al menos 5 caracteres.</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descripción:</label>
+      <input type="text" formControlName="descripcion" class="form-control">
+      <div *ngIf="formGroup.get('descripcion')?.touched && formGroup.get('descripcion')?.invalid" class="text-danger small mt-1">
+        <span *ngIf="formGroup.get('descripcion')?.hasError('required')">La descripción es obligatoria.</span>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="formGroup.invalid" class="btn btn-success w-100">Guardar Item</button>
+  </form>
+</div>
